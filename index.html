@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#09050d">
+<title>Six Lilies — One Little Universe</title>
+<style>
+:root{--pink:#ff4fa3;--rose:#d93685;--gold:#f6c76c;--ink:#08050d;--muted:#c6a9bd}
+*{box-sizing:border-box}
+html,body{margin:0;width:100%;height:100%;overflow:hidden;background:#08050d;color:#fff;font-family:Georgia,'Times New Roman',serif}
+body{min-height:100svh}
+.universe{position:relative;width:100%;height:100svh;min-height:520px;overflow:hidden;isolation:isolate;background:radial-gradient(ellipse at 50% 64%,#35103a 0%,#17091e 38%,#09050e 72%,#050409 100%);transition:background 2s}
+.universe.dream{background:radial-gradient(ellipse at 50% 55%,#aa7d9f 0%,#63405f 42%,#2b1734 78%,#120b19 100%)}
+.universe:before{content:"";position:absolute;inset:0;z-index:-1;opacity:.5;background:radial-gradient(ellipse at 50% 100%,rgba(255,62,155,.15),transparent 55%)}
+.topbar{position:absolute;top:0;left:0;right:0;height:48px;padding:14px 18px;display:flex;align-items:center;justify-content:space-between;z-index:5;background:linear-gradient(180deg,rgba(0,0,0,.35),transparent);pointer-events:none}
+.brand{font-size:12px;letter-spacing:.035em;color:#eadde8;text-shadow:0 1px 8px #000}
+.status{font:9px Arial,sans-serif;letter-spacing:.22em;color:#ffc5e2;border:1px solid rgba(255,124,192,.35);border-radius:30px;padding:7px 12px;background:rgba(31,9,27,.65);box-shadow:0 0 18px #a71b6550}
+#sky{position:absolute;inset:0;width:100%;height:100%;z-index:0}
+.garden{position:absolute;inset:0;z-index:1;display:flex;align-items:flex-end;justify-content:center;pointer-events:none}
+#flowers{width:min(100%,850px);height:75%;max-height:690px;overflow:visible;pointer-events:auto;filter:drop-shadow(0 0 22px #ed318b30)}
+.flower{cursor:pointer;transform-box:fill-box;transform-origin:center bottom;transition:filter .25s}
+.flower:hover{filter:drop-shadow(0 0 13px #ff78c5)}
+.flower:focus{outline:none;filter:drop-shadow(0 0 16px #ff9bd5)}
+.ground-glow{position:absolute;bottom:12%;left:50%;width:min(78vw,620px);height:100px;transform:translateX(-50%);background:radial-gradient(ellipse,rgba(244,55,155,.2),transparent 68%);filter:blur(15px);pointer-events:none}
+.bottom{position:absolute;z-index:8;bottom:12px;left:0;right:0;display:flex;flex-direction:column;align-items:center;gap:7px;padding:0 12px}
+.controls{display:flex;align-items:center;gap:5px;padding:7px 10px;border-radius:40px;background:rgba(35,18,30,.8);border:1px solid rgba(255,190,222,.12);box-shadow:0 8px 28px #0008;backdrop-filter:blur(12px)}
+.ctrl{width:27px;height:27px;border:0;border-radius:50%;background:transparent;color:#eacbdc;font:14px Arial;display:grid;place-items:center;cursor:pointer;transition:.2s}
+.ctrl:hover,.ctrl.active{background:#9d356d;color:white;box-shadow:0 0 14px #ff4fa366}
+.ctrl:focus-visible{outline:1px solid #ffc0df;outline-offset:2px}
+.made{font-size:10px;font-style:italic;color:#ead1df;text-shadow:0 2px 8px #000;letter-spacing:.02em}
+.made b{font-weight:normal;color:#fff}
+.hint{position:absolute;bottom:88px;left:50%;transform:translateX(-50%);font:10px Arial,sans-serif;letter-spacing:.12em;color:#e5b6d0;opacity:.7;white-space:nowrap;animation:fadeHint 5s forwards}
+@keyframes fadeHint{0%,70%{opacity:.8}100%{opacity:0}}
+.info{position:absolute;left:14px;bottom:86px;z-index:9;width:28px;height:28px;border-radius:50%;border:1px solid #ffffff40;background:#ffffff20;color:#fff;font:italic 15px Georgia;cursor:pointer;backdrop-filter:blur(8px)}
+.card{position:absolute;z-index:10;left:50%;bottom:70px;transform:translate(-50%,20px);width:min(340px,calc(100% - 32px));padding:15px 16px 13px;border:1px solid #f4a8d43d;border-radius:15px;background:linear-gradient(145deg,rgba(42,20,39,.96),rgba(17,9,20,.96));box-shadow:0 12px 45px #000b,0 0 28px #d8328340;backdrop-filter:blur(16px);opacity:0;visibility:hidden;transition:.35s}
+.card.show{opacity:1;visibility:visible;transform:translate(-50%,0)}
+.card-top{display:flex;justify-content:space-between;align-items:center;margin-bottom:8px}
+.eyebrow{font:8px Arial,sans-serif;letter-spacing:.2em;color:#f2a5cf;text-transform:uppercase}
+.close{border:0;background:transparent;color:#d9b6ca;font-size:18px;cursor:pointer}
+.card h2{font-size:23px;font-weight:normal;font-style:italic;margin:0 0 3px;color:#ffe0ef}
+.latin{font-size:11px;color:#c99ab8;font-style:italic;margin-bottom:9px}
+.card p{font:11px/1.55 Arial,sans-serif;color:#e2cbd9;margin:0 0 10px}
+.card-foot{display:flex;justify-content:space-between;align-items:center;gap:8px}
+.card-foot span{font:8px Arial,sans-serif;color:#b88ba7;letter-spacing:.08em}
+.tag{border:1px solid #e65b9a66;border-radius:20px;padding:6px 10px;color:#ffd3e9;background:#9d2b6540;font:8px Arial,sans-serif;letter-spacing:.1em}
+.toast{position:absolute;top:60px;left:50%;transform:translateX(-50%);z-index:8;color:#ffe1ef;font-size:11px;font-style:italic;border:1px solid #f4b5d344;border-radius:30px;padding:7px 14px;background:#251329aa;opacity:0;transition:opacity .4s;pointer-events:none}
+.toast.show{opacity:1}
+@media(max-width:600px){.topbar{height:42px;padding:12px 12px}.brand{font-size:11px}.status{font-size:8px;padding:6px 9px}#flowers{height:68%;width:112%;margin-bottom:9%}.bottom{bottom:13px}.controls{gap:3px;padding:6px 8px}.ctrl{width:27px;height:27px}.made{font-size:9px}.card{bottom:75px}.info{bottom:85px}}
+@media(min-width:900px){#flowers{height:78%}.bottom{bottom:18px}.card{bottom:90px}}
+</style>
+</head>
+<body>
+<main class="universe" id="universe">
+  <canvas id="sky"></canvas>
+  <header class="topbar"><div class="brand">Six Lilies — One Little Universe</div><div class="status" id="status">✦ BLOOM</div></header>
+  <div class="toast" id="toast">A little universe, just for you</div>
+  <div class="ground-glow"></div>
+  <section class="garden" aria-label="A garden of six glowing lilies">
+    <svg id="flowers" viewBox="0 0 700 600" role="img" aria-label="Six magical pink lilies"></svg>
+  </section>
+  <button class="info" id="info" aria-label="About this little universe">ⓘ</button>
+  <div class="hint" id="hint">TOUCH A LILY TO DISCOVER ITS STORY</div>
+  <section class="card" id="card" aria-live="polite">
+    <div class="card-top"><span class="eyebrow" id="eyebrow">SPECIMEN 01 · BLOOM</span><button class="close" id="close" aria-label="Close">×</button></div>
+    <h2 id="flowerName">Aurelia</h2><div class="latin" id="latin">Lilium aurora</div>
+    <p id="description">A soft beginning, opening slowly beneath a sky full of wishes. Its petals hold the warmth of a thousand little moments.</p>
+    <div class="card-foot"><span id="detail">A LITTLE LIGHT IN THE DARK</span><span class="tag" id="tag">BLOOM MORE</span></div>
+  </section>
+  <footer class="bottom">
+    <nav class="controls" aria-label="Garden controls">
+      <button class="ctrl" id="pause" title="Pause or play" aria-label="Pause animation">Ⅱ</button>
+      <button class="ctrl active" id="bloom" title="Bloom" aria-label="Bloom flowers">✿</button>
+      <button class="ctrl" id="sparkle" title="More stardust" aria-label="Add stardust">✧</button>
+      <button class="ctrl" id="dream" title="Dream mode" aria-label="Toggle dream mode">☾</button>
+      <button class="ctrl" id="reset" title="Reset garden" aria-label="Reset garden">↻</button>
+      <button class="ctrl" id="next" title="Next lily" aria-label="Next lily">›</button>
+    </nav>
+    <div class="made">Made for <b>Diksha Waghade</b> ♡</div>
+  </footer>
+</main>
+<script>
+(() => {
+const svg=document.getElementById('flowers'), ns='http://www.w3.org/2000/svg';
+const universe=document.getElementById('universe');
+const specimens=[
+ {name:'Aurelia',latin:'Lilium aurora',kind:'BLOOM',desc:'A new beginning, glowing softly in the quiet. Aurelia opens her petals to the first light, carrying the promise that beautiful things take time.',detail:'THE FIRST LIGHT',tag:'BLOOM MORE'},
+ {name:'Vespera',latin:'Lilium nocturne',kind:'MIDNIGHT',desc:'Born for the quiet hours. Vespera keeps a little starlight close, a reminder that even the darkest sky has its own kind of magic.',detail:'A LIGHT AFTER DARK',tag:'MIDNIGHT MOOD'},
+ {name:'Rosalie',latin:'Lilium rosea',kind:'HEART',desc:'A tender little wonder, bright with warmth and gentle courage. Rosalie is a reminder to keep the soft parts of your heart shining.',detail:'A GENTLE HEART',tag:'STAY SOFT'},
+ {name:'Sylphie',latin:'Lilium rêveur',kind:'DREAM',desc:'Delicate and weightless, Sylphie unfurls softly, catching rose-gold light from the quiet dreams drifting through the night.',detail:'MADE OF DAYDREAMS',tag:'DREAM MORE'},
+ {name:'Solenne',latin:'Lilium aureum',kind:'GOLDEN',desc:'Warm with happiness and golden wishes, Solenne carries a promise of brighter days and little moments worth remembering.',detail:'GOLDEN HOURS',tag:'GOLDEN HOUR'},
+ {name:'Zephyra',latin:'Lilium venti',kind:'WIND',desc:'Shaped by motion, Zephyra bends gracefully with the unseen current, its elongated petals catching the evening breeze.',detail:'FOLLOW THE BREEZE',tag:'WIND MODE'}
+];
+const positions=[{x:155,y:440,s:.82},{x:235,y:405,s:.94},{x:315,y:430,s:.88},{x:395,y:400,s:1.02},{x:475,y:430,s:.9},{x:550,y:410,s:.86}];
+function el(tag,attrs={}){let e=document.createElementNS(ns,tag);Object.entries(attrs).forEach(([k,v])=>e.setAttribute(k,v));return e}
+function flowerGroup(i){
+ const g=el('g',{class:'flower',tabindex:'0',role:'button','aria-label':'Discover '+specimens[i].name,'data-index':i});
+ const p=positions[i], stem=el('path',{d:`M ${p.x} 560 Q ${p.x-12} 490 ${p.x+((i%2)?-12:14)} ${p.y+20}`,fill:'none',stroke:'#287d5c','stroke-width':3.1,'stroke-linecap':'round'});
+ g.append(stem);
+ for(let j=0;j<2;j++){
+  let side=j===0?-1:1, yy=p.y+95+j*28;
+  g.append(el('path',{d:`M ${p.x} ${yy} Q ${p.x+side*34} ${yy-30} ${p.x+side*49} ${yy-48} Q ${p.x+side*32} ${yy+2} ${p.x} ${yy}`,fill:'#17684d',stroke:'#2c9b70','stroke-width':1.2,opacity:.9}));
+  g.append(el('path',{d:`M ${p.x+side*2} ${yy-2} Q ${p.x+side*23} ${yy-19} ${p.x+side*42} ${yy-39}`,fill:'none',stroke:'#65bd8b','stroke-width':.8,opacity:.7}));
+ }
+ const head=el('g',{transform:`translate(${p.x+((i%2)?-12:14)} ${p.y}) scale(${p.s})`});
+ const colors=['#ff5aa8','#e94b9d','#ff77b9','#f05aa6','#ff9bc9','#ec4b9c'];
+ for(let k=0;k<6;k++){
+  let a=(Math.PI*2*k/6)-Math.PI/2;
+  let x=Math.cos(a)*21,y=Math.sin(a)*21;
+  let pet=el('ellipse',{cx:x,cy:y,rx:12,ry:28,transform:`rotate(${a*180/Math.PI+90} ${x} ${y})`,fill:colors[i],stroke:'#ffafd7','stroke-width':.9,opacity:.94});
+  head.append(pet);
+  head.append(el('path',{d:`M ${x} ${y-18} Q ${x+2} ${y} ${x} ${y+15}`,stroke:'#ffd2e6','stroke-width':.8,fill:'none',opacity:.55}));
+ }
+ head.append(el('circle',{cx:0,cy:0,r:10,fill:'#f9bd57',stroke:'#ffe4a0','stroke-width':1.4}));
+ for(let k=0;k<9;k++){let a=k*Math.PI*2/9;head.append(el('circle',{cx:Math.cos(a)*7,cy:Math.sin(a)*7,r:1.4,fill:'#fff0b1'}))}
+ g.append(head);
+ g.addEventListener('click',()=>showCard(i));
+ g.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();showCard(i)}});
+ return g;
+}
+positions.forEach((_,i)=>svg.append(flowerGroup(i)));
+const card=document.getElementById('card');
+function showCard(i){let s=specimens[i];document.getElementById('eyebrow').textContent=`SPECIMEN 0${i+1} · ${s.kind}`;document.getElementById('flowerName').textContent=s.name;document.getElementById('latin').textContent=s.latin;document.getElementById('description').textContent=s.desc;document.getElementById('detail').textContent=s.detail;document.getElementById('tag').textContent=s.tag;card.classList.add('show');document.getElementById('hint').style.display='none'}
+document.getElementById('close').onclick=()=>card.classList.remove('show');
+document.getElementById('info').onclick=()=>{document.getElementById('toast').classList.add('show');setTimeout(()=>document.getElementById('toast').classList.remove('show'),2500)};
+let selected=-1;
+document.getElementById('next').onclick=()=>{selected=(selected+1)%6;showCard(selected)};
+let paused=false, bloom=0, dream=false;
+document.getElementById('pause').onclick=()=>{paused=!paused;document.getElementById('pause').textContent=paused?'▶':'Ⅱ';document.getElementById('pause').classList.toggle('active',paused)};
+document.getElementById('bloom').onclick=()=>{bloom=1;document.querySelectorAll('.flower').forEach((f,i)=>{f.animate([{transform:'scale(.82)'},{transform:'scale(1.08)'},{transform:'scale(1)'}],{duration:850,delay:i*90,easing:'ease-out'})});document.getElementById('status').textContent='✦ IN FULL BLOOM'};
+document.getElementById('sparkle').onclick=()=>{for(let i=0;i<35;i++)stars.push(makeStar(true));document.getElementById('status').textContent='✦ STARDUST'};
+document.getElementById('dream').onclick=()=>{dream=!dream;universe.classList.toggle('dream',dream);document.getElementById('dream').classList.toggle('active',dream);document.getElementById('status').textContent=dream?'✦ DREAM MODE':'✦ BLOOM'};
+document.getElementById('reset').onclick=()=>{card.classList.remove('show');universe.classList.remove('dream');dream=false;document.getElementById('dream').classList.remove('active');document.getElementById('status').textContent='✦ BLOOM';document.getElementById('hint').style.display='block'};
+
+// Animated star field
+const canvas=document.getElementById('sky'),ctx=canvas.getContext('2d');let W,H,dpr,stars=[];
+function resize(){dpr=Math.min(devicePixelRatio||1,2);W=canvas.clientWidth;H=canvas.clientHeight;canvas.width=W*dpr;canvas.height=H*dpr;ctx.setTransform(dpr,0,0,dpr,0,0);if(!stars.length)for(let i=0;i<105;i++)stars.push(makeStar(false))}
+function makeStar(fresh){return{x:Math.random()*W,y:fresh?H*.18+Math.random()*H*.75:Math.random()*H,r:.5+Math.random()*1.7,a:.25+Math.random()*.7,s:.12+Math.random()*.45,h:Math.random()>.55?44:326}}
+function draw(){ctx.clearRect(0,0,W,H);for(let s of stars){ctx.beginPath();ctx.fillStyle=`hsla(${s.h},95%,${s.h===44?70:68}%,${s.a})`;ctx.shadowBlur=s.r*5;ctx.shadowColor=s.h===44?'#ffd36b':'#ff4fa3';ctx.arc(s.x,s.y,s.r,0,Math.PI*2);ctx.fill();if(!paused){s.y-=s.s*.18;s.a=.28+.5*(.5+.5*Math.sin(Date.now()*.001+s.x));if(s.y<0){s.y=H+3;s.x=Math.random()*W}}}ctx.shadowBlur=0;requestAnimationFrame(draw)}
+window.addEventListener('resize',resize);resize();draw();
+setTimeout(()=>document.getElementById('hint').style.opacity='.7',100);
+})();
+</script>
+</body>
+</html>
